@@ -337,7 +337,7 @@
   let lastMinute = -1, lastDay = dayKey(new Date());
   function tick() {
     const now = new Date();
-    tickPomo(+now);
+    if (pomo.endsAt || dayKey(now) !== lastDay) tickPomo(+now); // an idle timer needs no repaint every second
     if (now.getMinutes() === lastMinute) return;
     lastMinute = now.getMinutes();
     tickClock(now);
@@ -352,6 +352,7 @@
   applyTheme();
   renderTodos();
   renderCal();
+  tickPomo(Date.now());
   tick();
   loadWeather();
   setInterval(tick, 1000);

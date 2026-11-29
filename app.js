@@ -278,6 +278,9 @@
     $('hide-btn').setAttribute('aria-label', off ? 'Tampilkan widget' : 'Sembunyikan widget');
     $('hide-btn').title = off ? 'Tampilkan widget' : 'Sembunyikan widget';
   });
+  // Inside Pixel Desktop on GNOME the page can ask to go back to the pixel room.
+  const host = window.webkit?.messageHandlers?.pd;
+  if (host) { $('s-host').hidden = false; $('s-pixel').addEventListener('click', () => host.postMessage({ view: 'pixel' })); }
   const form = $('settings-form'), f = form.elements; // form.name is the form's own name, so read fields via elements
   function openSettings() {
     f.name.value = settings.name; f.city.value = settings.city;

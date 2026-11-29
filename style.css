@@ -64,7 +64,7 @@ button.icon.accent svg { fill: currentColor; stroke: none; }
 .box:hover { border-color: var(--ink); }
 .done .box { background: var(--muted); border-color: var(--muted); }
 .done .txt { color: var(--muted); text-decoration: line-through; }
-.done { border-top: .5px solid var(--line); padding-top: .5rem; margin-top: .3rem; max-height: 30%; display: flex; flex-direction: column; }
+.done:not([hidden]) { border-top: .5px solid var(--line); padding-top: .5rem; margin-top: .3rem; max-height: 30%; display: flex; flex-direction: column; }
 .done li { border: 0; padding: .25rem 0; }
 .tag { flex: none; border: 0; border-radius: .3rem; padding: .05rem .4rem; background: none; color: var(--muted); font-size: .85rem; white-space: nowrap; }
 .tag.soon, .tag.late { background: var(--tint); color: var(--tint-ink); }
@@ -158,6 +158,7 @@ textarea, .settings input:not([type=checkbox]):not([type=color]), .settings sele
 .settings input[type=color] { width: 3rem; height: 2.3rem; border: .5px solid var(--line); border-radius: .4rem; background: none; padding: .15rem; }
 .settings p.small { margin: -.4rem 0 .9rem; line-height: 1.5; }
 .error { color: #c0453a; min-height: 1em; }
+.host:not([hidden]) { display: flex; align-items: center; gap: .6rem; margin-bottom: .8rem; }
 :root.dark .error { color: #f0907e; }
 
 @media (prefers-reduced-motion: reduce) {

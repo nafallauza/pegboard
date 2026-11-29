@@ -2,7 +2,7 @@
 
 A calm, minimal wallpaper you can actually use: tasks with deadlines, a big clock with the weather, your Google Calendar agenda, a focus timer, a daily journal, and a cat asleep on the shelf until you click it.
 
-Runs on **Windows** through [Lively Wallpaper](https://www.rocksdanister.com/lively/) and in any modern browser. Light and dark follow your system.
+Runs on **Windows** through [Lively Wallpaper](https://www.rocksdanister.com/lively/), on **Linux GNOME** through [Pixel Desktop](https://github.com/nafallauza/pixel-desktop), and in any modern browser. Light and dark follow your system.
 
 ![Pegboard, light](screenshots/pegboard-light.jpg)
 ![Pegboard, dark](screenshots/pegboard-dark.jpg)
@@ -23,6 +23,8 @@ The interface is in Indonesian.
 1. Download this repo as a zip (**Code → Download ZIP**) or grab `pegboard.zip` from [Releases](https://github.com/nafallauza/pegboard/releases).
 2. In Lively, click **+** and pick the zip.
 3. Turn on **Settings → Wallpaper → Wallpaper input → Mouse** (and Keyboard) so you can click and type on it.
+
+On Linux with GNOME 50: install [Pixel Desktop](https://github.com/nafallauza/pixel-desktop), open its Settings and choose **Tampilan desktop → Pegboard**.
 
 No Lively? Open `index.html` in Chrome or Edge and press F11.
 
@@ -47,4 +49,4 @@ LivelyInfo.json  LivelyProperties.json   Lively package and Customize panel
 
 Free to use, modify and share, but not to sell: [PolyForm Noncommercial 1.0.0](LICENSE). Geist and Geist Mono fonts are under the SIL Open Font License.
 
-Made by [nafallauza](https://github.com/nafallauza). Its Linux sibling is [Pixel Desktop](https://github.com/nafallauza/pixel-desktop), a pixel-art room for GNOME.
+Made by [nafallauza](https://github.com/nafallauza). Its sibling is [Pixel Desktop](https://github.com/nafallauza/pixel-desktop), a pixel-art room for GNOME that can also show Pegboard.

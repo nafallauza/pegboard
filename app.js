@@ -278,14 +278,15 @@
     $('hide-btn').setAttribute('aria-label', off ? 'Tampilkan widget' : 'Sembunyikan widget');
     $('hide-btn').title = off ? 'Tampilkan widget' : 'Sembunyikan widget';
   });
-  // Inside Pixel Desktop on GNOME the page can ask to go back to the pixel room.
+  // Inside Pixel Desktop on GNOME the extension places the board; the page only picks which monitor.
   const host = window.webkit?.messageHandlers?.pd;
-  if (host) { $('s-host').hidden = false; $('s-pixel').addEventListener('click', () => host.postMessage({ view: 'pixel' })); }
+  $('s-host').hidden = !host;
   const form = $('settings-form'), f = form.elements; // form.name is the form's own name, so read fields via elements
   function openSettings() {
     f.name.value = settings.name; f.city.value = settings.city;
     f.bridge.value = settings.bridge; f.holidays.checked = settings.holidays;
     f.mode.value = settings.mode; f.accent.value = settings.accent;
+    f.monitor.value = window.pdMonitor ?? 'auto';
     $('s-error').textContent = '';
     $('settings').showModal();
   }
@@ -304,6 +305,7 @@
       } catch { $('s-error').textContent = 'Tidak bisa mencari kota. Cek internet lalu coba lagi.'; return; } finally { $('s-save').disabled = false; }
     }
     if (!next.city) Object.assign(next, { lat: null, lon: null, place: '' });
+    if (host && f.monitor.value !== window.pdMonitor) host.postMessage({ monitor: window.pdMonitor = f.monitor.value });
     applySettings(next);
     $('settings').close();
   });

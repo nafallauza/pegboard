@@ -24,7 +24,7 @@ The interface is in Indonesian.
 2. In Lively, click **+** and pick the zip.
 3. Turn on **Settings → Wallpaper → Wallpaper input → Mouse** (and Keyboard) so you can click and type on it.
 
-On Linux with GNOME 50: install [Pixel Desktop](https://github.com/nafallauza/pixel-desktop), open its Settings and choose **Tampilan desktop → Pegboard**.
+On Linux with GNOME 50: install [Pixel Desktop](https://github.com/nafallauza/pixel-desktop). It puts Pegboard on your desktop and follows your external monitor.
 
 No Lively? Open `index.html` in Chrome or Edge and press F11.
 

@@ -152,13 +152,13 @@ textarea, .settings input:not([type=checkbox]):not([type=color]), .settings sele
 .journal textarea { line-height: 1.7; }
 .settings h2 { font-size: 1.15rem; margin-bottom: 1rem; }
 .settings label { display: block; margin-bottom: .8rem; font-size: .9rem; }
+.settings label[hidden] { display: none; }
 .settings label > :is(input, textarea, select) { margin-top: .3rem; display: block; }
 .settings .check { display: flex; gap: .5rem; align-items: center; }
 .settings .two { display: grid; grid-template-columns: 1fr auto; gap: 1rem; }
 .settings input[type=color] { width: 3rem; height: 2.3rem; border: .5px solid var(--line); border-radius: .4rem; background: none; padding: .15rem; }
 .settings p.small { margin: -.4rem 0 .9rem; line-height: 1.5; }
 .error { color: #c0453a; min-height: 1em; }
-.host:not([hidden]) { display: flex; align-items: center; gap: .6rem; margin-bottom: .8rem; }
 :root.dark .error { color: #f0907e; }
 
 @media (prefers-reduced-motion: reduce) {

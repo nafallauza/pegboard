@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="board" id="board">
+  <h1 class="sr-only">Pegboard, wallpaper desktop</h1>
+
+  <section class="card todo" aria-labelledby="todo-h">
+    <header class="head"><h2 id="todo-h">To-do</h2><span class="muted" id="todo-left"></span></header>
+    <ul class="list" id="todo-list"></ul>
+    <div class="done" id="todo-done-wrap" hidden><p class="muted small">Selesai hari ini</p><ul class="list" id="todo-done"></ul></div>
+    <form class="add" id="todo-form" autocomplete="off">
+      <input id="todo-input" maxlength="90" placeholder="Tugas baru…" aria-label="Tugas baru">
+      <button type="button" class="icon" id="todo-due-btn" aria-label="Pilih deadline" title="Deadline">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+        <span id="todo-due-label"></span>
+      </button>
+      <input type="date" id="todo-due" class="ghost-date" tabindex="-1" aria-hidden="true">
+    </form>
+  </section>
+
+  <section class="clock" aria-live="off">
+    <p class="time" id="time">--:--</p>
+    <p class="muted" id="today-line"></p>
+  </section>
+
+  <section class="card cal" aria-labelledby="cal-h">
+    <header class="head">
+      <h2 id="cal-h"><span id="cal-month"></span> <span class="muted" id="cal-year"></span></h2>
+      <span class="nav"><button class="icon sm" id="cal-prev" aria-label="Bulan sebelumnya">‹</button><button class="icon sm" id="cal-next" aria-label="Bulan berikutnya">›</button></span>
+    </header>
+    <div class="grid" id="cal-grid" role="grid"></div>
+    <div class="agenda">
+      <p class="muted small" id="agenda-h"></p>
+      <ul id="agenda"></ul>
+    </div>
+  </section>
+
+  <section class="card pomo" aria-labelledby="pomo-h">
+    <p class="muted" id="pomo-h">Fokus</p>
+    <p class="timer" id="pomo-time">25:00</p>
+    <div class="row">
+      <button class="icon accent" id="pomo-start" aria-label="Mulai"><svg viewBox="0 0 24 24" aria-hidden="true" id="pomo-icon"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="icon" id="pomo-reset" aria-label="Ulang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
+    </div>
+    <p class="muted small" id="pomo-count"></p>
+  </section>
+
+  <button class="book" id="book" aria-label="Buka jurnal">
+    <span class="cover">
+      <svg viewBox="0 0 40 22" aria-hidden="true"><rect x="6" y="9" width="22" height="11" rx="5.5"/><path d="M18 4 l1.5 -4 l3.5 3.5 z M30 4 l-1.5 -4 l-3.5 3.5 z"/><circle cx="24" cy="8" r="6"/></svg>
+      <b>Jurnal</b><span id="book-name"></span>
+    </span>
+  </button>
+
+  <svg class="shelf" viewBox="0 0 210 72" aria-hidden="false" role="img" aria-label="Rak dengan pot tanaman dan kucing">
+    <rect class="wood" x="26" y="62" width="4" height="8" rx="1"/><rect class="wood" x="180" y="62" width="4" height="8" rx="1"/>
+    <rect class="wood" x="0" y="57" width="210" height="6" rx="2"/>
+    <g class="plant">
+      <ellipse cx="21" cy="33" rx="4.5" ry="10" transform="rotate(-28 21 33)"/><ellipse cx="35" cy="33" rx="4.5" ry="10" transform="rotate(28 35 33)"/><ellipse cx="28" cy="28" rx="4.5" ry="12"/>
+    </g>
+    <rect class="pot" x="15" y="40" width="26" height="4" rx="1.5"/><path class="pot" d="M17 44 h22 l-2.5 13 h-17 z"/>
+    <g class="cat" id="cat" tabindex="0" role="button" aria-label="Elus kucing">
+      <path class="tail" d="M136 53 C122 56 110 56 108 46 C107 42 110 40 112 41"/>
+      <rect x="124" y="38" width="40" height="19" rx="9.5"/>
+      <path d="M150 29 l2 -10 l7 7 z M170 29 l-2 -10 l-7 7 z"/>
+      <circle cx="160" cy="34" r="11"/>
+      <path class="eyes-closed" d="M154 35 q2 1.6 4 0 M162 35 q2 1.6 4 0"/>
+      <g class="eyes-open"><circle cx="156" cy="34" r="1.6"/><circle cx="164" cy="34" r="1.6"/></g>
+    </g>
+  </svg>
+  <p class="bubble" id="bubble" hidden></p>
+
+  <nav class="dock" aria-label="Kontrol wallpaper">
+    <button class="icon" id="hide-btn" aria-label="Sembunyikan widget" title="Sembunyikan widget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="icon" id="settings-btn" aria-label="Pengaturan" title="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </nav>
+</main>
+
+<dialog class="sheet journal" id="journal" aria-labelledby="j-date">
+  <header class="head">
+    <button class="icon sm" id="j-prev" aria-label="Hari sebelumnya">‹</button>
+    <h2 id="j-date"></h2>
+    <button class="icon sm" id="j-next" aria-label="Hari berikutnya">›</button>
+  </header>
+  <p class="question" id="j-question"></p>
+  <textarea id="j-text" rows="10" placeholder="Tulis apa saja…" aria-label="Isi jurnal"></textarea>
+  <footer><span class="muted small">Tersimpan otomatis di komputer ini</span><button class="btn" data-close>Tutup</button></footer>
+</dialog>
+
+<dialog class="sheet settings" id="settings" aria-labelledby="s-h">
+  <form id="settings-form" method="dialog">
+    <h2 id="s-h">Pengaturan</h2>
+    <label>Nama<input name="name" maxlength="24" placeholder="Lauza"></label>
+    <label>Kota untuk cuaca<input name="city" maxlength="40" placeholder="Yogyakarta"></label>
+    <label>Link Google Calendar<input name="bridge" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <p class="muted small">Tempel skrip <i>google-calendar.gs</i> di script.google.com, terapkan sebagai aplikasi web, lalu salin URL-nya ke sini. Langkah lengkapnya ada di PANDUAN. Link ini hanya disimpan di komputer ini.</p>
+    <label class="check"><input type="checkbox" name="holidays"> Tampilkan libur nasional Indonesia</label>
+    <div class="two">
+      <label>Tampilan<select name="mode"><option value="auto">Ikut sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label>
+      <label>Warna aksen<input type="color" name="accent"></label>
+    </div>
+    <p class="error small" id="s-error" role="alert"></p>
+    <footer><button type="button" class="btn" data-close>Batal</button><button class="btn primary" id="s-save" value="save">Simpan</button></footer>
+  </form>
+</dialog>
+
+<script src="holidays.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

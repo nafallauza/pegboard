@@ -1,0 +1,14 @@
+{
+  "AppVersion": "1.0.0.0",
+  "Title": "Pegboard",
+  "Thumbnail": "thumbnail.jpg",
+  "Preview": null,
+  "Desc": "Wallpaper produktif: to-do dengan deadline, Google Calendar, pomodoro, jurnal, dan kucing di rak. Terang dan gelap ikut Windows.",
+  "Author": "VORDEV",
+  "License": "PolyForm Noncommercial 1.0.0: gratis dipakai dan dibagikan, tidak boleh dijual.",
+  "Contact": "https://github.com/nafallauza/pegboard",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false
+}

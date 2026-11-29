@@ -1,0 +1,8 @@
+{
+  "name": { "type": "textbox", "value": "", "text": "Nama (muncul di sampul jurnal)" },
+  "city": { "type": "textbox", "value": "", "text": "Kota untuk cuaca" },
+  "bridge": { "type": "textbox", "value": "", "text": "Link Google Calendar (URL aplikasi web, berakhiran /exec)" },
+  "holidays": { "type": "checkbox", "value": true, "text": "Libur nasional Indonesia" },
+  "mode": { "type": "dropdown", "value": 0, "text": "Tampilan", "items": ["Ikut Windows", "Terang", "Gelap"] },
+  "accent": { "type": "color", "value": "#c98f2e", "text": "Warna aksen" }
+}
